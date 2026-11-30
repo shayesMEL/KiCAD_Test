@@ -27,6 +27,7 @@ extern "C" {
 #endif
 
 /* Includes ------------------------------------------------------------------*/
+#include "stm32g0xx_hal.h"
 #include "stm32g0xx_ll_rcc.h"
 #include "stm32g0xx_ll_bus.h"
 #include "stm32g0xx_ll_system.h"
@@ -37,10 +38,6 @@ extern "C" {
 #include "stm32g0xx_ll_dma.h"
 #include "stm32g0xx_ll_spi.h"
 #include "stm32g0xx_ll_gpio.h"
-
-#if defined(USE_FULL_ASSERT)
-#include "stm32_assert.h"
-#endif /* USE_FULL_ASSERT */
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -72,6 +69,8 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define OutEnableBars_Pin LL_GPIO_PIN_9
 #define OutEnableBars_GPIO_Port GPIOB
+#define AdcCs_Pin LL_GPIO_PIN_4
+#define AdcCs_GPIO_Port GPIOA
 #define ControlD4_Pin LL_GPIO_PIN_7
 #define ControlD4_GPIO_Port GPIOA
 #define ReadRight2_Pin LL_GPIO_PIN_0
@@ -82,8 +81,8 @@ void Error_Handler(void);
 #define ControlD5_GPIO_Port GPIOA
 #define ControlD6_Pin LL_GPIO_PIN_9
 #define ControlD6_GPIO_Port GPIOA
-#define InputRClkShort2PB8_Pin LL_GPIO_PIN_4
-#define InputRClkShort2PB8_GPIO_Port GPIOB
+#define LedBarRClk_Pin LL_GPIO_PIN_4
+#define LedBarRClk_GPIO_Port GPIOB
 #define ClearRegBars_Pin LL_GPIO_PIN_5
 #define ClearRegBars_GPIO_Port GPIOB
 #define DataLed_Pin LL_GPIO_PIN_7

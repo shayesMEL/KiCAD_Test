@@ -45,6 +45,9 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
+    Core/Src/ledbar.c
+    Core/Src/mcp3208.c
+    Core/Src/app.c
 )
 
 # Add include paths
